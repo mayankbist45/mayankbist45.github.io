@@ -8,7 +8,7 @@ skills, achievements, contact. Static HTML/CSS/JS, GSAP for the scroll motion, a
 index.html              the page
 styles.css              palette, type, layout, responsive
 main.js                 nav, GSAP scroll motion, copy-email
-scene.js                ambient 3D behind the hero (three.js, loaded on demand)
+backdrop.js             full-page ambient 3D (three.js, loaded on demand)
 game-core.js            simulation, constants, tuning self-check
 game.js                 the 2D capacity game
 MayankBist-Resume.pdf   served by the "Download CV" buttons
@@ -54,10 +54,23 @@ The email is `mayankbist45@gmail.com`; change the `#copyEmail` button's `data-em
 
 ## The 3D
 
-`scene.js` draws a drifting point field, a receding wireframe floor and a faint ring behind the
-hero. It is decorative: no interaction, no game. three.js (~170KB gzip) is imported with a
-dynamic `import()` after the page is up, so it never blocks first paint, and it is skipped
-entirely for `prefers-reduced-motion` visitors. Add `?scene=1` to force it on for testing.
+`backdrop.js` renders one fixed layer behind the whole page: a drifting point field with light
+falling off downward, a receding wireframe floor, pointer parallax, and particles that push away
+from the cursor. It is decorative — there is nothing to play.
+
+three.js (~170KB gzip) is imported with a dynamic `import()` after the page is up, so it never
+blocks first paint. Skipped entirely for `prefers-reduced-motion`, paused when the tab is hidden,
+capped at 30fps and 480 particles on phones. Add `?scene=1` to force it on for testing.
+
+Sections sit on translucent veils so the field ghost-reads through them:
+
+```
+--veil      rgba(11, 13, 16, 0.90)
+--veil-alt  rgba(13, 16, 22, 0.93)
+```
+
+Lower those numbers to see more of the field, at the cost of body-text contrast. The hero has its
+own scrim (`.hero::after`) and no veil, which is why it is the most vivid section.
 
 ## The game
 

@@ -1,4 +1,4 @@
-// Nav, scroll motion (GSAP), copy-to-clipboard. Everything degrades to a static page.
+// Nav, reveals, motion, copy-to-clipboard. Everything degrades to a static page.
 const nav = document.getElementById('nav');
 const toggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
@@ -35,13 +35,17 @@ if (sections.length && 'IntersectionObserver' in window) {
   sections.forEach((s) => spy.observe(s));
 }
 
-/* ---------- motion ---------- */
-const revealSelectors = [
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasIO = 'IntersectionObserver' in window;
+
+/* ---------- reveals ----------
+   Driven by IntersectionObserver and CSS, not by the animation ticker: if
+   GSAP stalls, content still appears. Nothing can be left invisible. */
+const revealSelector = [
   '.section .kicker',
   '.section h2',
   '.section > .wrap > .lede',
   '.section > .wrap > .actions',
-  '.section > .wrap > .rule',
   '.service',
   '.job',
   '.project',
@@ -53,53 +57,47 @@ const revealSelectors = [
   '.stats',
 ].join(',');
 
+const revealItems = [...document.querySelectorAll(revealSelector)];
+const drawItems = [...document.querySelectorAll('.rule')];
+
+if (!reduceMotion && hasIO) {
+  revealItems.forEach((el) => el.classList.add('will-reveal'));
+  drawItems.forEach((el) => el.classList.add('will-draw'));
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      });
+    },
+    { rootMargin: '0px 0px -6% 0px' }
+  );
+  [...revealItems, ...drawItems].forEach((el) => io.observe(el));
+}
+
+/* ---------- hero timeline + parallax ---------- */
 const gsapReady = window.gsap && window.ScrollTrigger;
 if (gsapReady) gsap.registerPlugin(ScrollTrigger);
 
-if (gsapReady) {
-  const mm = gsap.matchMedia();
+if (gsapReady && !reduceMotion) {
+  const hero = gsap
+    .timeline({ defaults: { ease: 'power3.out' } })
+    .from('.hero .line > span', { yPercent: 112, duration: 0.95, stagger: 0.09 })
+    .from(
+      '[data-hero="0"], [data-hero="3"], [data-hero="4"], [data-hero="5"]',
+      { y: 14, autoAlpha: 0, duration: 0.7, stagger: 0.07 },
+      '-=0.62'
+    );
 
-  // Reduced motion: nothing is ever hidden, nothing moves.
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // Hero: lines wipe up, the rest settles in behind them.
-    const hero = gsap
-      .timeline({ defaults: { ease: 'power3.out' } })
-      .from('.hero .line > span', { yPercent: 112, duration: 0.95, stagger: 0.09 })
-      .from(
-        '[data-hero="0"], [data-hero="3"], [data-hero="4"], [data-hero="5"]',
-        { y: 14, autoAlpha: 0, duration: 0.7, stagger: 0.07 },
-        '-=0.62'
-      );
+  // A starved ticker must never leave the headline and buttons invisible.
+  setTimeout(() => { if (hero.progress() < 1) hero.progress(1); }, 2600);
 
-    // If the ticker is starved (background tab, throttled device), jump the
-    // hero to its finished state rather than leaving copy invisible.
-    setTimeout(() => { if (hero.progress() < 1) hero.progress(1); }, 2600);
-
-    // Everything below the fold: a single quiet fade-up, batched per viewport.
-    const items = gsap.utils.toArray(revealSelectors);
-    gsap.set(items, { autoAlpha: 0, y: 14 });
-    ScrollTrigger.batch(items, {
-      start: 'top 90%',
-      onEnter: (batch) =>
-        gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.05, overwrite: true }),
-    });
-
-    // Hairlines draw themselves.
-    gsap.utils.toArray('.rule').forEach((rule) => {
-      gsap.from(rule, {
-        scaleX: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: rule, start: 'top 95%' },
-      });
-    });
-
-    // The hero recedes slightly as you leave it.
-    gsap.to('.hero .wrap', {
-      y: -48,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-    });
+  gsap.to('.hero .wrap', {
+    y: -48,
+    ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
   });
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
@@ -107,7 +105,7 @@ if (gsapReady) {
 
 // Small feedback hook the game calls when you buy capacity.
 window.motionPulse = (el) => {
-  if (!gsapReady || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!gsapReady || !el || reduceMotion) return;
   gsap.fromTo(el, { y: -3, opacity: 0.55 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' });
 };
 
