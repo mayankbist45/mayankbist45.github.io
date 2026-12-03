@@ -1,35 +1,33 @@
-// Nav, scroll reveal, stat counters, copy-to-clipboard. No dependencies.
+// Nav, scroll motion (GSAP), copy-to-clipboard. Everything degrades to a static page.
 const nav = document.getElementById('nav');
 const toggle = document.getElementById('navToggle');
-const links = document.getElementById('navLinks');
+const navLinks = document.getElementById('navLinks');
 
-if (toggle && links) {
+if (toggle && navLinks) {
   toggle.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
+    const open = navLinks.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
   });
-  links.addEventListener('click', (e) => {
+  navLinks.addEventListener('click', (e) => {
     if (e.target.tagName === 'A') {
-      links.classList.remove('open');
+      navLinks.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
     }
   });
 }
 
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+nav.classList.toggle('scrolled', scrollY > 8);
 
 // Highlight the section you're reading.
 const navAnchors = [...document.querySelectorAll('.nav-links a')].filter((a) => a.hash);
 const sections = navAnchors.map((a) => document.querySelector(a.hash)).filter(Boolean);
-if (sections.length) {
+if (sections.length && 'IntersectionObserver' in window) {
   const spy = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        const a = navAnchors.find((n) => n.hash === '#' + entry.target.id);
-        if (a && entry.isIntersecting) {
-          navAnchors.forEach((n) => n.classList.remove('active'));
-          a.classList.add('active');
-        }
+        if (!entry.isIntersecting) return;
+        navAnchors.forEach((n) => n.classList.toggle('active', n.hash === '#' + entry.target.id));
       });
     },
     { rootMargin: '-45% 0px -50% 0px' }
@@ -37,61 +35,91 @@ if (sections.length) {
   sections.forEach((s) => spy.observe(s));
 }
 
-// Reveal on scroll, and count the hero numbers up once.
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hasIO = 'IntersectionObserver' in window;
-const revealEverything = () => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+/* ---------- motion ---------- */
+const revealSelectors = [
+  '.section .kicker',
+  '.section h2',
+  '.section > .wrap > .lede',
+  '.section > .wrap > .actions',
+  '.section > .wrap > .rule',
+  '.service',
+  '.job',
+  '.project',
+  '.project-note',
+  '.skill-row',
+  '.rows',
+  '.links',
+  '.game',
+  '.game-foot',
+  '.stats',
+].join(',');
 
-if (!hasIO) { revealEverything(); document.querySelectorAll('.num').forEach((el) => el.textContent = el.textContent); }
+const gsapReady = window.gsap && window.ScrollTrigger;
+if (gsapReady) gsap.registerPlugin(ScrollTrigger);
 
-const revealer = hasIO && new IntersectionObserver(
-  (entries, obs) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('in');
-      obs.unobserve(entry.target);
+if (gsapReady) {
+  const mm = gsap.matchMedia();
+
+  // Reduced motion: nothing is ever hidden, nothing moves.
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // Hero: lines wipe up, the rest settles in behind them.
+    gsap
+      .timeline({ defaults: { ease: 'power3.out' } })
+      .from('.hero .line > span', { yPercent: 112, duration: 0.95, stagger: 0.09 })
+      .from(
+        '[data-hero="0"], [data-hero="3"], [data-hero="4"], [data-hero="5"]',
+        { y: 14, autoAlpha: 0, duration: 0.7, stagger: 0.07 },
+        '-=0.62'
+      );
+
+    // Everything below the fold: a single quiet fade-up, batched per viewport.
+    const items = gsap.utils.toArray(revealSelectors);
+    gsap.set(items, { autoAlpha: 0, y: 14 });
+    ScrollTrigger.batch(items, {
+      start: 'top 90%',
+      onEnter: (batch) =>
+        gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.05, overwrite: true }),
     });
-  },
-  { threshold: 0.12 }
-);
 
-if (hasIO) document.querySelectorAll('.reveal').forEach((el) => (reduceMotion ? el.classList.add('in') : revealer.observe(el)));
+    // Hairlines draw themselves.
+    gsap.utils.toArray('.rule').forEach((rule) => {
+      gsap.from(rule, {
+        scaleX: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: rule, start: 'top 95%' },
+      });
+    });
 
-const format = (n) => n.toLocaleString('en-US');
-if (hasIO && !reduceMotion) document.querySelectorAll('.num').forEach((el) => {
-  const target = Number(el.dataset.count);
-  const prefix = el.dataset.prefix || '';
-  const suffix = el.dataset.suffix || '';
-  if (reduceMotion || !target) return;
-  const counter = new IntersectionObserver(
-    (entries, obs) => {
-      if (!entries[0].isIntersecting) return;
-      obs.disconnect();
-      const start = performance.now();
-      const step = (now) => {
-        const t = Math.min((now - start) / 900, 1);
-        el.textContent = prefix + format(Math.round(target * (1 - Math.pow(1 - t, 3)))) + suffix;
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    },
-    { threshold: 0.6 }
-  );
-  counter.observe(el);
-});
+    // The hero recedes slightly as you leave it.
+    gsap.to('.hero .wrap', {
+      y: -48,
+      ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+    });
+  });
 
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+}
+
+// Small feedback hook the game calls when you buy capacity.
+window.motionPulse = (el) => {
+  if (!gsapReady || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.fromTo(el, { y: -3, opacity: 0.55 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' });
+};
+
+/* ---------- copy email ---------- */
 const copyBtn = document.getElementById('copyEmail');
 if (copyBtn) {
   copyBtn.addEventListener('click', async () => {
-    const email = copyBtn.dataset.email;
     const original = copyBtn.textContent;
     try {
-      await navigator.clipboard.writeText(email);
-      copyBtn.textContent = 'Copied ✓';
+      await navigator.clipboard.writeText(copyBtn.dataset.email);
+      copyBtn.textContent = 'Copied';
     } catch {
-      copyBtn.textContent = email;
+      copyBtn.textContent = copyBtn.dataset.email;
     }
-    setTimeout(() => (copyBtn.textContent = original), 1800);
+    setTimeout(() => (copyBtn.textContent = original), 1600);
   });
 }
 

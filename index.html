@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mayank Bist — AI + Backend Engineer · ex-Amazon</title>
-<meta name="description" content="Mayank Bist — AI and backend engineer. LLM agents that survive production, high-throughput systems, AWS. $120M+ incremental revenue at Amazon, 10K+ TPS, 200M+ statements/day at Zeta.">
+<meta name="description" content="Mayank Bist — AI and backend engineer. LLM agents that survive production, high-throughput systems, AWS. $120M+ incremental revenue at Amazon, 10K+ TPS, 200M+ statements a day at Zeta.">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mayank Bist — AI + Backend Engineer · ex-Amazon">
 <meta property="og:description" content="AI features and LLM agents built on production backends: evals, tool permissions, cost caps. High-throughput systems, AWS region migrations, system design. Available for contract work.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b0d'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%234ade80' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230b0b0c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%238fb89b' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -17,10 +20,10 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#top"><span class="brand-mark">MB</span><span class="brand-text">mayank<span class="accent">.</span>bist</span></a>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Mayank Bist</a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
-      <span></span><span></span><span></span>
+      <span></span><span></span>
     </button>
     <nav class="nav-links" id="navLinks">
       <a href="#services">Services</a>
@@ -28,7 +31,7 @@
       <a href="#game">Game</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
-      <a href="#contact" class="nav-cta">Hire me</a>
+      <a href="#contact" class="nav-cta">Hire me →</a>
     </nav>
   </div>
 </header>
@@ -37,42 +40,30 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <p class="status"><span class="dot" aria-hidden="true"></span> Available for contract work · IST (UTC+5:30)</p>
+    <div class="wrap">
+      <p class="avail hero-in" data-hero="0"><span class="dot" aria-hidden="true"></span> Available for contract work · IST (UTC+5:30)</p>
       <h1>
-        I build backend systems that<br>
-        <span class="accent">stay correct at 10,000 TPS.</span>
+        <span class="line"><span data-hero="1">I build backend systems</span></span>
+        <span class="line"><span data-hero="2"><em>that stay correct at 10,000 TPS.</em></span></span>
       </h1>
-      <p class="lede">
-        Backend engineer, 5 years. Ad delivery at Amazon, credit-card infrastructure at Zeta.
+      <p class="lede hero-in" data-hero="3">
+        Backend engineer, five years. Ad delivery at Amazon, credit-card infrastructure at Zeta.
         I work on the parts that are hard to get right: budgeting algorithms at scale, AWS region
         migrations, statement pipelines doing 200M+ documents a day. These days I put AI on top of
         that kind of system, which is where most AI projects quietly fall over.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Invite me on Upwork</a>
+      <div class="actions hero-in" data-hero="4">
+        <a class="btn btn-solid" href="#contact">Invite me on Upwork</a>
         <a class="btn" href="MayankBist-Resume.pdf" download>Download CV</a>
-        <a class="btn btn-ghost" href="#game">Play the TPS game →</a>
+        <a class="text-link" href="#game">Play the TPS game →</a>
       </div>
 
+      <div class="rule rule--spaced" data-hero="5"></div>
       <dl class="stats">
-        <div class="stat">
-          <dt>Incremental revenue</dt>
-          <dd><span class="num" data-count="120" data-prefix="$" data-suffix="M+">$120M+</span></dd>
-        </div>
-        <div class="stat">
-          <dt>Sustained throughput</dt>
-          <dd><span class="num" data-count="10" data-suffix="K+ TPS">10K+ TPS</span></dd>
-        </div>
-        <div class="stat">
-          <dt>Statements / day</dt>
-          <dd><span class="num" data-count="200" data-suffix="M+">200M+</span></dd>
-        </div>
-        <div class="stat">
-          <dt>Years shipping</dt>
-          <dd><span class="num" data-count="5" data-suffix=" yrs">5 yrs</span></dd>
-        </div>
+        <div><dt>Incremental revenue</dt><dd>$120M+</dd></div>
+        <div><dt>Sustained throughput</dt><dd>10K+ TPS</dd></div>
+        <div><dt>Statements / day</dt><dd>200M+</dd></div>
+        <div><dt>Years shipping</dt><dd>5 yrs</dd></div>
       </dl>
     </div>
   </section>
@@ -80,193 +71,168 @@
   <!-- ============ SERVICES ============ -->
   <section class="section" id="services">
     <div class="wrap">
-      <p class="eyebrow">01 — What I do</p>
+      <p class="kicker">What I do</p>
       <h2>What I can take off your plate</h2>
-      <p class="section-lede">Four things I've done at scale, and would happily do again for your team.</p>
-      <div class="cards">
-        <article class="card reveal">
+      <p class="lede">Four things I've done at scale, and would happily do again for your team.</p>
+
+      <div class="grid-2">
+        <div class="service">
           <h3>High-throughput backend</h3>
           <p>Services that hold latency and correctness at 10K+ TPS. Profiling, caching layers, back-pressure, idempotency, and the unglamorous work that keeps p99 flat under load.</p>
-        </article>
-        <article class="card reveal">
+        </div>
+        <div class="service">
           <h3>AWS migration &amp; scaling</h3>
-          <p>Region migrations with zero customer impact, multi-tenant isolation, and infrastructure that survives a bad day. Led the end-to-end migration of a revenue-critical budgeting system.</p>
-        </article>
-        <article class="card reveal">
+          <p>Region migrations with zero customer impact, multi-tenant isolation, and infrastructure that survives a bad day. I led the end-to-end migration of a revenue-critical budgeting system.</p>
+        </div>
+        <div class="service">
           <h3>System design &amp; ownership</h3>
-          <p>From data model to production support. I've owned services end-to-end — design docs, rollout, on-call — and I can write the design you need before a line of code.</p>
-        </article>
-        <article class="card reveal">
+          <p>From data model to production support. I've owned services end to end — design docs, rollout, on-call — and I can write the design you need before a line of code.</p>
+        </div>
+        <div class="service">
           <h3>AI agents in production</h3>
-          <p>LLM agents that reach real systems through a typed, permissioned tool layer, with retries, cost caps and structured logs on every model call. An eval set built from your own examples, so accuracy is a number we improve rather than a claim we defend.</p>
-        </article>
+          <p>LLM agents that reach real systems through a typed, permissioned tool layer, with retries, cost caps and structured logs on every model call. An eval set built from your own examples, so accuracy becomes a number we improve rather than a claim we defend.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============ EXPERIENCE ============ -->
-  <section class="section" id="work">
+  <section class="section section-work" id="work">
     <div class="wrap">
-      <p class="eyebrow">02 — Experience</p>
+      <p class="kicker">Experience</p>
       <h2>Where I've shipped</h2>
 
-      <ol class="timeline">
-        <li class="tl-item reveal">
-          <div class="tl-head">
-            <h3>Software Engineer II <span class="sep">·</span> <span class="org">Amazon</span></h3>
-            <p class="tl-meta"><span>Ads · Budgeting</span><span class="mono">Dec 2024 — Jun 2026</span></p>
+      <ol class="work">
+        <li class="job">
+          <p class="job-dates">Dec 2024 — Jun 2026</p>
+          <div class="job-body">
+            <h3>Software Engineer II <span class="org">Amazon</span></h3>
+            <p class="job-tag">Ads · Budgeting</p>
+            <ul class="bullets">
+              <li>Designed and shipped the core <strong>budget rollover algorithm</strong> that reallocates under- and over-utilised advertiser budgets across the month — <strong>$120M+ incremental revenue</strong>.</li>
+              <li>Built real-time classification of advertisers as in-budget or out-of-budget, directly gating ad delivery and spend efficiency.</li>
+              <li>Operated backend services at <strong>10K+ TPS</strong> with strict latency and correctness requirements.</li>
+              <li>Built a modular analytics framework measuring revenue and margin impact across multiple budgeting mandates.</li>
+              <li>Led the end-to-end <strong>AWS region migration</strong> of the Budgeting system — high availability, zero customer impact.</li>
+            </ul>
+            <p class="meta"><span>Python</span><span>Java</span><span>Guice</span><span>AWS</span><span>React</span></p>
           </div>
-          <ul class="bullets">
-            <li>Designed and shipped the core <strong>budget rollover algorithm</strong> that reallocates under- and over-utilized advertiser budgets across the month — <strong>$120M+ incremental revenue</strong>.</li>
-            <li>Built real-time classification of advertisers as in-budget / out-of-budget, directly gating ad delivery and spend efficiency.</li>
-            <li>Operated backend services at <strong>10K+ TPS</strong> with strict latency and correctness requirements.</li>
-            <li>Built a modular analytics framework measuring revenue and margin impact across multiple budgeting mandates.</li>
-            <li>Led the end-to-end <strong>AWS region migration</strong> of the Budgeting system — high availability, zero customer impact.</li>
-          </ul>
-          <p class="chips"><span>Python</span><span>Java</span><span>Guice</span><span>AWS</span><span>React</span></p>
         </li>
 
-        <li class="tl-item reveal">
-          <div class="tl-head">
-            <h3>Software Engineer II <span class="sep">·</span> <span class="org">Zeta Suite (Directi)</span></h3>
-            <p class="tl-meta"><span>Credit cards · Statements &amp; Disputes</span><span class="mono">Jan 2022 — Dec 2024</span></p>
+        <li class="job">
+          <p class="job-dates">Jan 2022 — Dec 2024</p>
+          <div class="job-body">
+            <h3>Software Engineer II <span class="org">Zeta Suite (Directi)</span></h3>
+            <p class="job-tag">Credit cards · Statements &amp; Disputes</p>
+            <ul class="bullets">
+              <li>Owned end-to-end integration of the <strong>Mastercard network</strong> into the credit-card disputes lifecycle, across external and internal systems.</li>
+              <li>Scaled statement generation to <strong>200M+ statements a day</strong>, holding availability and consistency at peak.</li>
+              <li>Designed a tree-based data model for dynamic follow-up questions in dispute creation, cutting redundancy and speeding the workflow.</li>
+              <li>Decoupled statement generation from configuration workflows for secure <strong>multi-tenant</strong> deployment and stronger tenant isolation.</li>
+              <li>Built Kubernetes operators that automated tenant onboarding and infrastructure provisioning.</li>
+              <li>Owned the Statement Generation service for the Tachyon Credit program: design, delivery, deployment, production support.</li>
+            </ul>
+            <p class="meta"><span>Java</span><span>Spring Boot</span><span>Python</span><span>Go</span><span>PostgreSQL</span><span>Docker</span><span>Kubernetes</span><span>ArgoCD</span><span>Vue</span></p>
           </div>
-          <ul class="bullets">
-            <li>Owned end-to-end integration of the <strong>Mastercard network</strong> into the credit-card disputes lifecycle, across external and internal systems.</li>
-            <li>Scaled statement generation to <strong>200M+ statements/day</strong>, holding availability and consistency at peak.</li>
-            <li>Designed a tree-based data model for dynamic follow-up questions in dispute creation, cutting redundancy and speeding the workflow.</li>
-            <li>Decoupled statement generation from configuration workflows for secure <strong>multi-tenant</strong> deployment and stronger tenant isolation.</li>
-            <li>Built Kubernetes operators that automated tenant onboarding and infra provisioning, removing manual effort from the critical path.</li>
-            <li>Owned the Statement Generation service for the Tachyon Credit program: design, delivery, deployment, production support.</li>
-          </ul>
-          <p class="chips"><span>Java</span><span>Spring Boot</span><span>Python</span><span>Go</span><span>PostgreSQL</span><span>Docker</span><span>Kubernetes</span><span>ArgoCD</span><span>Vue</span></p>
         </li>
       </ol>
     </div>
   </section>
 
   <!-- ============ GAME ============ -->
-  <section class="section section-game" id="game">
+  <section class="section" id="game">
     <div class="wrap">
-      <p class="eyebrow">03 — Demo</p>
+      <p class="kicker">Demo</p>
       <h2>Hold 10,000 TPS without breaking the SLO</h2>
-      <p class="section-lede">
+      <p class="lede">
         Sixty seconds. Traffic ramps from 1K to 10K TPS. Spend credits on caches, shards and instances
         before p99 latency crosses the line — three seconds of breach and you've dropped customer traffic.
-        Same trade-off I make on real budgeting and delivery systems.
+        The same trade-off I make on real budgeting and delivery systems.
       </p>
 
       <div class="game" id="gameRoot">
-        <div class="game-hud">
-          <div class="hud-item">
-            <span class="hud-label">Traffic</span>
-            <span class="hud-value mono" id="gTps">1,000</span>
-            <span class="hud-unit">TPS</span>
-          </div>
-          <div class="hud-item">
-            <span class="hud-label">p99 latency</span>
-            <span class="hud-value mono" id="gLat">24</span>
-            <span class="hud-unit">ms</span>
-          </div>
-          <div class="hud-item">
-            <span class="hud-label">Credits</span>
-            <span class="hud-value mono accent" id="gCredits">120</span>
-            <span class="hud-unit">cr</span>
-          </div>
-          <div class="hud-item">
-            <span class="hud-label">Time</span>
-            <span class="hud-value mono" id="gTime">60.0</span>
-            <span class="hud-unit">s</span>
-          </div>
+        <div class="rule"></div>
+        <div class="hud">
+          <div class="hud-item"><span class="hud-label">Traffic</span><span class="hud-value" id="gTps">1,000</span><span class="hud-unit">TPS</span></div>
+          <div class="hud-item"><span class="hud-label">p99 latency</span><span class="hud-value" id="gLat">24</span><span class="hud-unit">ms</span></div>
+          <div class="hud-item"><span class="hud-label">Credits</span><span class="hud-value accent" id="gCredits">120</span><span class="hud-unit">cr</span></div>
+          <div class="hud-item"><span class="hud-label">Time</span><span class="hud-value" id="gTime">60.0</span><span class="hud-unit">s</span></div>
         </div>
 
         <div class="slo">
           <div class="slo-track"><div class="slo-fill" id="gSlo" style="width:0%"></div></div>
-          <p class="slo-caption"><span id="gSloText">Capacity headroom: 100%</span><span class="mono" id="gSloBudget">SLO 200ms</span></p>
+          <p class="slo-caption"><span id="gSloText">Capacity 1,200 · load 1,000</span><span>SLO 200ms</span></p>
         </div>
 
-        <div class="game-buy">
+        <div class="buys">
           <button class="buy" data-buy="cache">
             <span class="buy-name">Cache</span>
+            <span class="buy-cost">90 cr</span>
             <span class="buy-note">−15% effective load</span>
-            <span class="buy-cost mono">90 cr</span>
-            <span class="buy-owned mono">owned 0</span>
+            <span class="buy-owned">owned 0</span>
           </button>
           <button class="buy" data-buy="instance">
             <span class="buy-name">Instance</span>
+            <span class="buy-cost">70 cr</span>
             <span class="buy-note">+750 TPS cap</span>
-            <span class="buy-cost mono">70 cr</span>
-            <span class="buy-owned mono">owned 0</span>
+            <span class="buy-owned">owned 0</span>
           </button>
           <button class="buy" data-buy="shard">
             <span class="buy-name">Shard</span>
+            <span class="buy-cost">160 cr</span>
             <span class="buy-note">+3,000 TPS cap</span>
-            <span class="buy-cost mono">160 cr</span>
-            <span class="buy-owned mono">owned 0</span>
+            <span class="buy-owned">owned 0</span>
           </button>
         </div>
 
-        <div class="game-controls">
-          <button class="btn btn-primary" id="gStart">Start run</button>
+        <div class="controls">
+          <button class="btn btn-solid" id="gStart">Start run</button>
           <button class="btn" id="gPause" disabled>Pause</button>
-          <button class="btn btn-ghost" id="gReset" hidden>Reset</button>
+          <button class="btn" id="gReset" hidden>Reset</button>
           <p class="game-msg" id="gMsg" role="status" aria-live="polite">Press start. Keys 1 / 2 / 3 buy, space pauses.</p>
         </div>
-
-        <p class="game-foot">Prefer the evidence? <a href="#work">Skip to the write-up →</a></p>
       </div>
+
+      <p class="game-foot">
+        <a class="text-link" href="game-3d.html">See the same economy in 3D →</a>
+      </p>
     </div>
   </section>
 
   <!-- ============ PROJECTS ============ -->
   <section class="section" id="projects">
     <div class="wrap">
-      <p class="eyebrow">04 — Projects</p>
+      <p class="kicker">Projects</p>
       <h2>Things I've built</h2>
-      <p class="section-lede">Products of my own, the agent tooling I build with, and the systems I've run in production.</p>
-      <div class="cards cards-projects">
-        <article class="card reveal">
+      <p class="lede">Products of my own, the agent tooling I build with, and the systems I've run in production.</p>
+
+      <div class="projects">
+        <article class="project">
           <h3>Nivelo</h3>
-          <p>
-            A research product I designed and shipped end to end. A Python/FastAPI backend ingests
-            filings and market data, and every number it scores carries a citation back to the source
-            document. React front end, Postgres, deployed and running.
-          </p>
-          <p class="chips"><span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span></p>
-          <a class="card-link" href="https://nivelo.in" target="_blank" rel="noopener">nivelo.in →</a>
+          <p>A research product I designed and shipped end to end. A Python/FastAPI backend ingests filings and market data, and every number it scores carries a citation back to the source document. React front end, Postgres, deployed and running.</p>
+          <p class="meta"><span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span></p>
+          <a class="text-link" href="https://nivelo.in" target="_blank" rel="noopener">nivelo.in →</a>
         </article>
 
-        <article class="card reveal">
+        <article class="project">
           <h3>Algorithmic trading system</h3>
-          <p>
-            Broker adapters for Alpaca and AngelOne behind one interface, a risk engine, and execution
-            that accounts for fees and partial fills. The backtester runs the same decision code as
-            live, wrapped in a scheduler, journal and dashboard.
-          </p>
-          <p class="chips"><span>Python</span><span>Alpaca</span><span>AngelOne</span><span>Backtesting</span></p>
-          <p class="card-link muted">Private — walkthrough on request</p>
+          <p>Broker adapters for Alpaca and AngelOne behind one interface, a risk engine, and execution that accounts for fees and partial fills. The backtester runs the same decision code as live, wrapped in a scheduler, journal and dashboard.</p>
+          <p class="meta"><span>Python</span><span>Alpaca</span><span>AngelOne</span><span>Backtesting</span></p>
+          <p class="project-note">Private — walkthrough on request</p>
         </article>
 
-        <article class="card reveal">
+        <article class="project">
           <h3>Multi-agent development loop</h3>
-          <p>
-            Internal tooling I build and work with every day. Separate agent personas take different
-            roles, one writes the spec, one implements, one reviews, and they critique each other
-            before anything reaches a human. It is where most of my judgement about agent loops, and
-            how they fail, comes from.
-          </p>
-          <p class="chips"><span>Agents</span><span>Tool permissions</span><span>Review loops</span></p>
-          <p class="card-link muted">Internal — happy to walk through it</p>
+          <p>Internal tooling I build and work with every day. Separate agent personas take different roles — one writes the spec, one implements, one reviews — and they critique each other before anything reaches a human. It is where most of my judgement about agent loops, and how they fail, comes from.</p>
+          <p class="meta"><span>Agents</span><span>Tool permissions</span><span>Review loops</span></p>
+          <p class="project-note">Internal — happy to walk through it</p>
         </article>
 
-        <article class="card reveal">
+        <article class="project">
           <h3>Production systems at scale</h3>
-          <p>
-            At Zeta I scaled statement generation to 200M+ documents a day. At Amazon I ran backend
-            services at 10K+ TPS, including an AWS region migration with zero customer impact.
-          </p>
-          <p class="chips"><span>Java</span><span>Python</span><span>AWS</span><span>Kubernetes</span></p>
-          <a class="card-link" href="#work">Read the write-up →</a>
+          <p>At Zeta I scaled statement generation to 200M+ documents a day. At Amazon I ran backend services at 10K+ TPS, including an AWS region migration with zero customer impact.</p>
+          <p class="meta"><span>Java</span><span>Python</span><span>AWS</span><span>Kubernetes</span></p>
+          <a class="text-link" href="#work">Read the write-up →</a>
         </article>
       </div>
     </div>
@@ -275,24 +241,25 @@
   <!-- ============ SKILLS ============ -->
   <section class="section" id="skills">
     <div class="wrap">
-      <p class="eyebrow">05 — Skills</p>
+      <p class="kicker">Skills</p>
       <h2>Tools I reach for</h2>
-      <div class="skill-groups">
-        <div class="skill-group reveal">
+
+      <div class="skill-rows">
+        <div class="skill-row">
           <h3>Languages</h3>
-          <p class="chips"><span>Java</span><span>Python</span><span>Go</span><span>C / C++</span><span>JavaScript</span><span>C#</span><span>SQL</span></p>
+          <p class="meta"><span>Java</span><span>Python</span><span>Go</span><span>C / C++</span><span>JavaScript</span><span>C#</span><span>SQL</span></p>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-row">
           <h3>Backend &amp; cloud</h3>
-          <p class="chips"><span>Spring Boot</span><span>Spring Core</span><span>Guice</span><span>AWS</span><span>Kafka</span><span>GraphQL</span><span>Docker</span><span>Kubernetes</span><span>ArgoCD</span><span>Distributed systems</span><span>System design</span><span>Design patterns</span></p>
+          <p class="meta"><span>Spring Boot</span><span>Spring Core</span><span>Guice</span><span>AWS</span><span>Kafka</span><span>GraphQL</span><span>Docker</span><span>Kubernetes</span><span>ArgoCD</span><span>Distributed systems</span><span>System design</span><span>Design patterns</span></p>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-row">
           <h3>Data</h3>
-          <p class="chips"><span>PostgreSQL</span><span>MongoDB</span><span>Data storage</span><span>Networking</span></p>
+          <p class="meta"><span>PostgreSQL</span><span>MongoDB</span><span>Data storage</span><span>Networking</span></p>
         </div>
-        <div class="skill-group reveal">
+        <div class="skill-row">
           <h3>AI / LLM</h3>
-          <p class="chips"><span>RAG</span><span>LangChain</span><span>Prompt engineering</span><span>LLM integration</span></p>
+          <p class="meta"><span>RAG</span><span>LangChain</span><span>Prompt engineering</span><span>LLM integration</span></p>
         </div>
       </div>
     </div>
@@ -300,11 +267,11 @@
 
   <!-- ============ ACHIEVEMENTS + EDUCATION ============ -->
   <section class="section" id="achievements">
-    <div class="wrap two-col">
+    <div class="wrap grid-2 grid-2--split">
       <div>
-        <p class="eyebrow">06 — Achievements</p>
+        <p class="kicker">Achievements</p>
         <h2>Outside the day job</h2>
-        <ul class="plain-list">
+        <ul class="rows">
           <li><strong>Expert</strong> on Codeforces</li>
           <li><strong>5★</strong> on CodeChef — top 1% in India</li>
           <li>Certified in Advanced Data Structures &amp; Algorithms, CodeChef</li>
@@ -312,18 +279,18 @@
         </ul>
       </div>
       <div id="education">
-        <p class="eyebrow">07 — Education</p>
+        <p class="kicker">Education</p>
         <h2>Where I studied</h2>
-        <ul class="plain-list">
+        <ul class="rows">
           <li>
             <strong>Lovely Professional University</strong><br>
             B.Tech, Computer Science — minor in Web Development<br>
-            <span class="muted mono">GPA 8.56 / 10.0</span>
+            <span class="mono muted">GPA 8.56 / 10.0</span>
           </li>
           <li>
             <strong>Rajeev Gandhi Navodaya Vidyalaya</strong><br>
             Intermediate<br>
-            <span class="muted mono">94.4%</span>
+            <span class="mono muted">94.4%</span>
           </li>
         </ul>
       </div>
@@ -333,26 +300,27 @@
   <!-- ============ CONTACT ============ -->
   <section class="section section-contact" id="contact">
     <div class="wrap">
-      <p class="eyebrow">08 — Contact</p>
+      <p class="kicker">Contact</p>
       <h2>Let's talk about your system</h2>
-      <p class="section-lede">
+      <p class="lede">
         Available for contract work on backend systems and AI features inside them. IST (UTC+5:30),
         comfortable overlapping US and EU hours. Invite me on Upwork or email directly.
       </p>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01fc0b75327cf7a894" target="_blank" rel="noopener">Invite me on Upwork</a>
+      <div class="actions">
+        <a class="btn btn-solid" href="https://www.upwork.com/freelancers/~01fc0b75327cf7a894" target="_blank" rel="noopener">Invite me on Upwork</a>
         <button class="btn" id="copyEmail" data-email="mayankbist45@gmail.com">Copy email</button>
-        <a class="btn btn-ghost" href="MayankBist-Resume.pdf" download>Download CV</a>
+        <a class="btn" href="MayankBist-Resume.pdf" download>Download CV</a>
       </div>
 
+      <div class="rule rule--spaced"></div>
       <ul class="links">
-        <li><span class="muted">GitHub</span><a href="https://github.com/mayankbist45" target="_blank" rel="noopener">github.com/mayankbist45</a></li>
-        <li><span class="muted">Email</span><a href="mailto:mayankbist45@gmail.com">mayankbist45@gmail.com</a></li>
-        <li><span class="muted">LinkedIn</span><a href="https://www.linkedin.com/in/mayank368" target="_blank" rel="noopener">in/mayank368</a></li>
-        <li><span class="muted">Upwork</span><a href="https://www.upwork.com/freelancers/~01fc0b75327cf7a894" target="_blank" rel="noopener">Upwork profile</a></li>
-        <li><span class="muted">Codeforces</span><a href="https://codeforces.com/profile/kenechi" target="_blank" rel="noopener">profile/kenechi</a></li>
-        <li><span class="muted">CodeChef</span><a href="https://www.codechef.com/users/kenechi" target="_blank" rel="noopener">users/kenechi</a></li>
+        <li><span>GitHub</span><a href="https://github.com/mayankbist45" target="_blank" rel="noopener">github.com/mayankbist45</a></li>
+        <li><span>Email</span><a href="mailto:mayankbist45@gmail.com">mayankbist45@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mayank368" target="_blank" rel="noopener">in/mayank368</a></li>
+        <li><span>Upwork</span><a href="https://www.upwork.com/freelancers/~01fc0b75327cf7a894" target="_blank" rel="noopener">Upwork profile</a></li>
+        <li><span>Codeforces</span><a href="https://codeforces.com/profile/kenechi" target="_blank" rel="noopener">profile/kenechi</a></li>
+        <li><span>CodeChef</span><a href="https://www.codechef.com/users/kenechi" target="_blank" rel="noopener">users/kenechi</a></li>
       </ul>
     </div>
   </section>
@@ -360,12 +328,15 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p class="mono muted">© <span id="year">2026</span> Mayank Bist — built by hand, no framework.</p>
-    <p class="mono muted"><a href="#top">Back to top ↑</a></p>
+    <p>© <span id="year">2026</span> Mayank Bist — built by hand, no framework.</p>
+    <p><a href="#top">Back to top ↑</a></p>
   </div>
 </footer>
 
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="main.js" defer></script>
+<script src="game-core.js" defer></script>
 <script src="game.js" defer></script>
 </body>
 </html>
