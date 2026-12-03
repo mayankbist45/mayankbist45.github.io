@@ -12,6 +12,8 @@ backdrop.js             full-page ambient 3D (three.js, loaded on demand)
 game-core.js            simulation, constants, tuning self-check
 game.js                 the 2D capacity game
 MayankBist-Resume.pdf   served by the "Download CV" buttons
+avatar.jpg              hero portrait (640x640, masked to a soft disc)
+og.jpg                  social share card (1200x630)
 vendor/                 gsap, ScrollTrigger, three (self-hosted)
 ```
 
@@ -65,12 +67,16 @@ capped at 30fps and 480 particles on phones. Add `?scene=1` to force it on for t
 Sections sit on translucent veils so the field ghost-reads through them:
 
 ```
---veil      rgba(11, 13, 16, 0.90)
---veil-alt  rgba(13, 16, 22, 0.93)
+--veil      rgba(11, 13, 16, 0.80)
+--veil-alt  rgba(13, 16, 22, 0.85)
 ```
 
 Lower those numbers to see more of the field, at the cost of body-text contrast. The hero has its
 own scrim (`.hero::after`) and no veil, which is why it is the most vivid section.
+
+The camera is deliberately fixed: an earlier version dollied it down as you scrolled, which made
+the field bunch into visible bands. The world sways with the pointer instead, so density is the
+same at every scroll depth.
 
 ## The game
 

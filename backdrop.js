@@ -32,10 +32,9 @@ function init(THREE) {
   floor.material.transparent = true;
   floor.material.opacity = 0.13;
   floor.position.y = -14;
-  scene.add(floor);
 
   // ---- one point field, brighter and denser toward the top ----
-  const COUNT = small ? 480 : 1100;
+  const COUNT = small ? 560 : 1400;
   const pos = new Float32Array(COUNT * 3);
   const col = new Float32Array(COUNT * 3);
   const baseX = new Float32Array(COUNT);
@@ -51,7 +50,7 @@ function init(THREE) {
     speed[i] = 1.4 + Math.random() * 4.6;
     // light falls off downward, which also thins the field out low on the page
     const h = (baseY[i] + 14) / 38;
-    const b = 0.34 + Math.pow(h, 1.5) * 0.62 + Math.random() * 0.1;
+    const b = Math.min(1.2, 0.62 + h * 0.42 + Math.random() * 0.08);
     col[i * 3] = SAND.r * b;
     col[i * 3 + 1] = SAND.g * b;
     col[i * 3 + 2] = SAND.b * b;
@@ -78,7 +77,7 @@ function init(THREE) {
   const field = new THREE.Points(
     geo,
     new THREE.PointsMaterial({
-      size: 0.5,
+      size: 0.55,
       map: disc,
       sizeAttenuation: true,
       vertexColors: true,
@@ -89,7 +88,9 @@ function init(THREE) {
     })
   );
   field.frustumCulled = false;
-  scene.add(field);
+  const world = new THREE.Group();
+  world.add(field, floor);
+  scene.add(world);
 
   // ---- pointer ----
   let px = 0;
@@ -126,16 +127,14 @@ function init(THREE) {
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
     last = now;
 
-    // scroll: the camera drifts through the same volume as the page advances
-    const travel = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const progress = Math.min(1, scrollY / travel);
+    // The camera stays put; the world sways instead, so the field has the
+    // same density at every scroll position.
     const swayX = hasPointer ? px * 3.2 : Math.sin(now * 0.00012) * 1.2;
     const swayY = hasPointer ? py * 2.2 : Math.cos(now * 0.0001) * 0.8;
+    const drift = -Math.min(scrollY, 6000) * 0.0012;
 
-    camera.position.x += (swayX - camera.position.x) * 0.04;
-    camera.position.y += (6 - progress * 9 + swayY - camera.position.y) * 0.04;
-    camera.position.z = 34 + progress * 30;
-    camera.lookAt(0, 3 - progress * 7, -12);
+    world.position.x += (swayX - world.position.x) * 0.04;
+    world.position.y += (swayY + drift - world.position.y) * 0.04;
 
     // cursor position projected onto the plane the field sits on
     if (hasPointer) {
