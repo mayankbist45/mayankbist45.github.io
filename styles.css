@@ -4,16 +4,17 @@
    ============================================================ */
 
 :root {
-  --bg: #0b0b0c;
-  --text: #eae7e1;
-  --muted: #9a968d;
-  --muted-2: #6e6a63;
-  --line: rgba(234, 231, 225, 0.14);
-  --line-soft: rgba(234, 231, 225, 0.07);
-  --accent: #8fb89b;
-  --accent-dim: rgba(143, 184, 155, 0.16);
-  --warn: #cfae6b;
-  --bad: #c9788a;
+  --bg: #0b0d10;
+  --text: #e7e9ed;
+  --muted: #99a1ad;
+  --muted-2: #6a7280;
+  --line: rgba(231, 233, 237, 0.13);
+  --line-soft: rgba(231, 233, 237, 0.055);
+  --accent: #d9a86a;
+  --accent-bright: #e8bf8a;
+  --accent-dim: rgba(217, 168, 106, 0.15);
+  --warn: #e0a35c;
+  --bad: #d97b86;
   --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: ui-sans-serif, -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -28,7 +29,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(120% 55% at 50% -10%, #141a22 0%, rgba(11, 13, 16, 0) 62%);
+  background-repeat: no-repeat;
   color: var(--text);
   font-family: var(--sans);
   font-size: 17px;
@@ -105,8 +108,8 @@ em { font-style: italic; }
   transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
 .btn:hover { border-color: var(--text); background: rgba(234, 231, 225, 0.05); }
-.btn-solid { background: var(--text); border-color: var(--text); color: #0b0b0c; font-weight: 550; }
-.btn-solid:hover { background: #d6d2c9; border-color: #d6d2c9; color: #0b0b0c; }
+.btn-solid { background: var(--text); border-color: var(--text); color: #0b0d10; font-weight: 550; }
+.btn-solid:hover { background: #ffffff; border-color: #ffffff; color: #0b0d10; }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn:disabled:hover { background: transparent; border-color: rgba(234, 231, 225, 0.28); }
 .btn-solid:disabled:hover { background: var(--text); border-color: var(--text); }
@@ -115,18 +118,35 @@ em { font-style: italic; }
   display: inline-block; color: var(--accent); font-size: 0.9rem;
   border-bottom: 1px solid transparent; transition: border-color 0.2s ease;
 }
-.text-link:hover { border-bottom-color: var(--accent); }
+.text-link:hover { border-bottom-color: var(--accent); color: var(--accent-bright); }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 
 /* ---------- hero ---------- */
-.hero { padding: clamp(64px, 10vw, 116px) 0 clamp(56px, 8vw, 96px); }
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(64px, 10vw, 116px) 0 clamp(56px, 8vw, 96px);
+}
+.hero .wrap { position: relative; z-index: 1; }
+.scene {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0; transition: opacity 1.4s ease;
+  -webkit-mask-image: radial-gradient(78% 72% at 50% 46%, #000 34%, transparent 100%);
+  mask-image: radial-gradient(78% 72% at 50% 46%, #000 34%, transparent 100%);
+}
+.scene.ready { opacity: 1; }
+/* keeps the copy legible over the field without dimming the whole thing */
+.scene::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(11, 13, 16, 0.92) 0%, rgba(11, 13, 16, 0.6) 42%, rgba(11, 13, 16, 0.12) 100%);
+}
+.scene canvas { display: block; width: 100% !important; height: 100% !important; }
 .avail {
   display: flex; align-items: center; gap: 10px;
   font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--muted);
 }
-.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; align-self: flex-start; margin-top: 0.58em; }
 
 h1 { margin-top: 28px; }
 .line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
@@ -262,7 +282,6 @@ h1 em { font-style: italic; }
   flex: 1 1 260px; font-size: 0.85rem; color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.game-foot { margin-top: 26px; font-size: 0.86rem; }
 
 /* ---------- projects ---------- */
 .projects { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; }

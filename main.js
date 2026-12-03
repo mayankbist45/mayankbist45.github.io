@@ -50,7 +50,6 @@ const revealSelectors = [
   '.rows',
   '.links',
   '.game',
-  '.game-foot',
   '.stats',
 ].join(',');
 
@@ -63,7 +62,7 @@ if (gsapReady) {
   // Reduced motion: nothing is ever hidden, nothing moves.
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     // Hero: lines wipe up, the rest settles in behind them.
-    gsap
+    const hero = gsap
       .timeline({ defaults: { ease: 'power3.out' } })
       .from('.hero .line > span', { yPercent: 112, duration: 0.95, stagger: 0.09 })
       .from(
@@ -71,6 +70,10 @@ if (gsapReady) {
         { y: 14, autoAlpha: 0, duration: 0.7, stagger: 0.07 },
         '-=0.62'
       );
+
+    // If the ticker is starved (background tab, throttled device), jump the
+    // hero to its finished state rather than leaving copy invisible.
+    setTimeout(() => { if (hero.progress() < 1) hero.progress(1); }, 2600);
 
     // Everything below the fold: a single quiet fade-up, batched per viewport.
     const items = gsap.utils.toArray(revealSelectors);

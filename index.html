@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mayank Bist — AI + Backend Engineer · ex-Amazon">
 <meta property="og:description" content="AI features and LLM agents built on production backends: evals, tool permissions, cost caps. High-throughput systems, AWS region migrations, system design. Available for contract work.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230b0b0c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%238fb89b' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230b0b0c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23d9a86a' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -40,6 +40,7 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
+    <div class="scene" id="scene3d" aria-hidden="true"></div>
     <div class="wrap">
       <p class="avail hero-in" data-hero="0"><span class="dot" aria-hidden="true"></span> Available for contract work · IST (UTC+5:30)</p>
       <h1>
@@ -192,10 +193,6 @@
           <p class="game-msg" id="gMsg" role="status" aria-live="polite">Press start. Keys 1 / 2 / 3 buy, space pauses.</p>
         </div>
       </div>
-
-      <p class="game-foot">
-        <a class="text-link" href="game-3d.html">See the same economy in 3D →</a>
-      </p>
     </div>
   </section>
 
@@ -338,5 +335,6 @@
 <script src="main.js" defer></script>
 <script src="game-core.js" defer></script>
 <script src="game.js" defer></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
