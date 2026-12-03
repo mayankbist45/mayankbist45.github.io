@@ -260,7 +260,6 @@ li { list-style: none; }
 .links li { background: var(--panel); padding: 14px 20px; display: flex; justify-content: space-between; gap: 16px; font-size: 0.88rem; }
 .links li .muted { font-family: var(--mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .links a { color: var(--text); }
-.links a.todo { color: var(--warn); border-bottom: 1px dashed #4a3a1c; }
 
 /* ---------- footer ---------- */
 .footer { border-top: 1px solid var(--line-soft); padding: 28px 0; }

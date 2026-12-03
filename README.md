@@ -29,10 +29,11 @@ Every one is marked `TODO(mayank)` in `index.html`:
 
 - **Projects** — Nivelo, the trading system, and a "production systems at scale" card. The trading
   system is marked private; add a repo link there if you make one public.
-- **Profile links** — LinkedIn, Codeforces, CodeChef, LeetCode, StopStalk (CV only had the
-  handle `Kenechi`, not the URLs).
-- **Email** — set to `mayankbist45@gmail.com` from your git config; change it in two places
-  (the `#copyEmail` button's `data-email` and the `mailto:` link) and in the hero if you like.
+Everything above is real content. Still open: the Amazon role ends Jun 2026 with nothing after it —
+add a current role, or the gap is the first thing a client asks about.
+
+The email is `mayankbist45@gmail.com` from your git config; change it in two places (the
+`#copyEmail` button's `data-email` and the `mailto:` link) if you want a different one.
 
 ## The game
 
