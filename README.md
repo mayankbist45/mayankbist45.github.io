@@ -35,8 +35,14 @@ Netlify/Vercel: drop the folder in, no build step, publish directory `.`.
 ## Palette
 
 All colours are tokens at the top of `styles.css`. Current: cool ink (`#0b0d10`) with warm sand
-(`#d9a86a`) as the only accent. To swap the accent, change `--accent`, `--accent-bright` and
-`--accent-dim` — nothing else hard-codes a colour except the favicon data URI in `index.html`.
+(`#d9a86a`) as the only accent. Translucent lines and washes derive from `--text-rgb` and
+`--bg-rgb`, so changing those two triples plus the accent tokens re-themes the whole page —
+nothing else hard-codes a colour except the favicon data URI in `index.html`.
+
+The rest of the file follows the same discipline: seven text sizes (`--fs-*`), a 4px spacing
+scale (`--sp-*`), and two hairline weights (`--line` for structure, `--line-soft` for rows).
+Buttons are one spec — 44px tall, 2px radius, border-brightening hover — so anchors and
+`<button>`s render identically.
 
 ## Editing
 
