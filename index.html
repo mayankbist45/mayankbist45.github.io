@@ -221,30 +221,39 @@
   <section class="section" id="projects">
     <div class="wrap">
       <p class="eyebrow">04 — Projects</p>
-      <h2>Things I've built for myself</h2>
-      <p class="section-lede">Side projects, tools and experiments.</p>
+      <h2>Things I've built</h2>
+      <p class="section-lede">Two products of my own, and the systems I've run in production.</p>
       <div class="cards cards-projects">
-        <!-- TODO(mayank): replace these three cards with real projects — name, what it does, stack, link -->
-        <article class="card reveal project-todo">
-          <p class="todo-tag">Placeholder</p>
-          <h3>Project name</h3>
-          <p>One or two lines on what this does and why it exists. What was the interesting problem?</p>
-          <p class="chips"><span>Stack</span><span>Goes here</span></p>
-          <a class="card-link" href="#">Link →</a>
+        <article class="card reveal">
+          <h3>Nivelo</h3>
+          <p>
+            A research product I designed and shipped end to end. A Python/FastAPI backend ingests
+            filings and market data, and every number it scores carries a citation back to the source
+            document. React front end, Postgres, deployed and running.
+          </p>
+          <p class="chips"><span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span></p>
+          <a class="card-link" href="https://nivelo.in" target="_blank" rel="noopener">nivelo.in →</a>
         </article>
-        <article class="card reveal project-todo">
-          <p class="todo-tag">Placeholder</p>
-          <h3>Project name</h3>
-          <p>One or two lines on what this does and why it exists. What was the interesting problem?</p>
-          <p class="chips"><span>Stack</span><span>Goes here</span></p>
-          <a class="card-link" href="#">Link →</a>
+
+        <article class="card reveal">
+          <h3>Algorithmic trading system</h3>
+          <p>
+            Broker adapters for Alpaca and AngelOne behind one interface, a risk engine, and execution
+            that accounts for fees and partial fills. The backtester runs the same decision code as
+            live, wrapped in a scheduler, journal and dashboard.
+          </p>
+          <p class="chips"><span>Python</span><span>Alpaca</span><span>AngelOne</span><span>Backtesting</span></p>
+          <p class="card-link muted">Private — walkthrough on request</p>
         </article>
-        <article class="card reveal project-todo">
-          <p class="todo-tag">Placeholder</p>
-          <h3>Project name</h3>
-          <p>One or two lines on what this does and why it exists. What was the interesting problem?</p>
-          <p class="chips"><span>Stack</span><span>Goes here</span></p>
-          <a class="card-link" href="#">Link →</a>
+
+        <article class="card reveal">
+          <h3>Production systems at scale</h3>
+          <p>
+            At Zeta I scaled statement generation to 200M+ documents a day. At Amazon I ran backend
+            services at 10K+ TPS, including an AWS region migration with zero customer impact.
+          </p>
+          <p class="chips"><span>Java</span><span>Python</span><span>AWS</span><span>Kubernetes</span></p>
+          <a class="card-link" href="#work">Read the write-up →</a>
         </article>
       </div>
     </div>
