@@ -28,7 +28,6 @@ Netlify/Vercel: drag the folder in, no build command, publish directory `.`.
 Every one is marked `TODO(mayank)` in `index.html`:
 
 - **Projects** — three placeholder cards in `#projects`. Replace name, description, stack, link.
-- **Upwork URL** — currently `https://www.upwork.com/freelancers/YOUR_PROFILE_ID`.
 - **Profile links** — LinkedIn, Codeforces, CodeChef, LeetCode, StopStalk (CV only had the
   handle `Kenechi`, not the URLs).
 - **Email** — set to `mayankbist45@gmail.com` from your git config; change it in two places
