@@ -169,7 +169,7 @@ li { list-style: none; }
 .card p { color: var(--muted); font-size: 0.95rem; }
 .card-link { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 0.82rem; color: var(--accent); }
 .card-link.muted { color: var(--muted-2); }
-.cards-projects { grid-template-columns: repeat(3, 1fr); }
+.cards-projects { grid-template-columns: repeat(2, 1fr); }
 
 /* ---------- timeline ---------- */
 .timeline { margin-top: 40px; position: relative; display: grid; gap: 18px; }
