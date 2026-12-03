@@ -16,6 +16,8 @@
   --bg-rgb: 11, 13, 16;
   --text-rgb: 231, 233, 237;
   --bg: rgb(var(--bg-rgb));
+  --bg-alt: #0d1016;
+  --surface: #11151b;
   --text: rgb(var(--text-rgb));
   --muted: #99a1ad;
   --muted-2: #7d8695;
@@ -37,7 +39,7 @@
   --fs-xs: 0.7rem;
   --fs-sm: 0.85rem;
   --fs-link: 0.9rem;
-  --fs-base: 0.96rem;
+  --fs-base: 0.98rem;
   --fs-lede: 1.04rem;
   --fs-lg: 1.16rem;
   --fs-num: 1.58rem;
@@ -231,12 +233,13 @@ h1 em { font-style: italic; }
   border-top: 1px solid var(--line);
 }
 .section-work { padding: clamp(96px, 12vw, 150px) 0; }
+.section:nth-of-type(even) { background: var(--bg-alt); }
 
 .kicker {
   font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--muted-2); margin-bottom: var(--sp-5);
 }
-.section .lede { margin-top: var(--sp-5); }
+.section .lede { margin-top: var(--sp-4); }
 
 /* ---------- services ---------- */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0; margin-top: var(--sp-7); }
@@ -263,7 +266,13 @@ h1 em { font-style: italic; }
   margin-top: var(--sp-2); font-family: var(--mono); font-size: var(--fs-xs);
   letter-spacing: 0.06em; color: var(--muted-2);
 }
-.bullets { margin-top: var(--sp-5); display: grid; gap: 10px; }
+.job-lede {
+  margin-top: var(--sp-4); max-width: 56ch;
+  font-family: var(--serif); font-style: italic;
+  font-size: 1.28rem; line-height: 1.45; letter-spacing: -0.005em;
+  color: var(--text);
+}
+.bullets { margin-top: var(--sp-5); display: grid; gap: var(--sp-3); }
 .bullets li {
   position: relative; padding-left: 1.35em; text-indent: -1.35em;
   color: var(--muted); font-size: var(--fs-base); max-width: 62ch;
@@ -279,8 +288,10 @@ h1 em { font-style: italic; }
 .project .meta, .skill-row .meta { margin-top: var(--sp-4); }
 
 /* ---------- game ---------- */
-.game { margin-top: var(--sp-7); border-bottom: 1px solid var(--line); padding: 0 0 var(--sp-6); }
-.game .rule { margin-bottom: var(--sp-6); }
+.game {
+  margin-top: var(--sp-7); padding: var(--sp-6);
+  background: var(--surface); border: 1px solid var(--line-soft);
+}
 .hud { display: grid; grid-template-columns: repeat(4, 1fr); }
 .hud-item { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; padding-right: var(--sp-5); }
 .hud-item + .hud-item { padding-left: var(--sp-5); border-left: 1px solid var(--line-soft); }
@@ -340,6 +351,15 @@ h1 em { font-style: italic; }
 .project--second-row { margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--line-soft); }
 .project h3 { margin-bottom: var(--sp-3); }
 .project p { color: var(--muted); font-size: var(--fs-base); }
+.project .project-lede {
+  margin-bottom: var(--sp-4);
+  font-family: var(--serif); font-style: italic;
+  font-size: 1.06rem; line-height: 1.5; color: var(--text);
+}
+.diagram {
+  display: block; width: 152px; height: auto;
+  margin: 0 0 var(--sp-5); color: var(--accent); opacity: 0.72;
+}
 .project .text-link { margin-top: var(--sp-5); }
 .project-note {
   margin-top: var(--sp-5); font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted-2);
@@ -417,6 +437,8 @@ h1 em { font-style: italic; }
   .job-dates { position: static; padding-top: 0; }
   .skill-row { grid-template-columns: 1fr; gap: 6px; }
 
+  .game { padding: var(--sp-4); margin-top: var(--sp-6); }
+  .diagram { width: 124px; }
   .hud { grid-template-columns: 1fr 1fr; gap: var(--sp-5) 0; }
   .hud-item--credits { padding-left: 0; border-left: 0; }
   .buys { grid-template-columns: 1fr; }
